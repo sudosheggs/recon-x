@@ -234,19 +234,20 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"wordlist    {DEFAULT_WORDLIST} ({'ok' if DEFAULT_WORDLIST.exists() else 'MISSING'})")
 
     print("\ndependencies (pip):")
-    for mod in ("httpx", "cryptography", "dns"):
+    for mod, required in (("httpx", True), ("cryptography", True), ("dns", False)):
         try:
             m = __import__(mod)
             print(f"  {mod:<14} {getattr(m, '__version__', 'ok')}")
         except Exception:  # noqa: BLE001
-            print(f"  {mod:<14} MISSING")
+            state = "MISSING" if required else "not installed (optional)"
+            print(f"  {mod:<14} {state}")
 
     print("\nexternal tools:")
     for tool in ("subfinder", "httpx", "katana", "gau", "waybackurls", "nuclei",
                  "naabu", "ffuf", "amass", "assetfinder"):
         path = ensure_tool(tool)
         if not path:
-            print(f"  {tool:<14} MISSING")
+            print(f"  {tool:<14} not found (optional)")
             continue
         ver = version_of(path)
         flag = ""
