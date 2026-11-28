@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reconx — fast staged web reconnaissance</title>
+<meta name="description" content="Fast, dependency-light web reconnaissance for authorised bug-bounty and red-team work. Subdomains, probing, JS secrets, security audit, reports.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="reconx — fast staged web reconnaissance">
+<meta property="og:description" content="Subdomains, probing, JS secrets, security audit and a written report from one command. Python, asyncio, no framework.">
+<meta property="og:image" content="https://sudosheggs.github.io/recon-x/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="reconx — fast staged web reconnaissance">
+<meta name="twitter:description" content="Subdomains, probing, JS secrets, security audit and a written report from one command.">
+<meta name="twitter:image" content="https://sudosheggs.github.io/recon-x/social.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◉</text></svg>">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #111820;
+    --line: #1e2a36;
+    --text: #d7e2ec;
+    --muted: #7d8fa3;
+    --green: #3ddc97;
+    --cyan: #5cc8ff;
+    --amber: #f2c14e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #12303a 0%, transparent 60%), var(--bg);
+    color: var(--text);
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  code, pre, .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+
+  header { padding: 64px 0 28px; }
+  .eyebrow { color: var(--green); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 6vw, 62px); margin: 10px 0 8px; letter-spacing: -0.02em; }
+  h1 span { color: var(--green); }
+  .tagline { color: var(--muted); font-size: 19px; max-width: 720px; margin: 0 0 26px; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    font-weight: 600; font-size: 15px;
+  }
+  .btn:hover { border-color: #2c3d4e; text-decoration: none; }
+  .btn.primary { background: var(--green); border-color: var(--green); color: #06120c; }
+  .btn.primary:hover { background: #64e8ae; }
+
+  .term {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: #0d1218; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    background: #0f1620; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 12px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .term img, .term svg { display: block; width: 100%; height: auto; }
+
+  pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; font-size: 14px; margin: 0 0 10px;
+  }
+  pre .p { color: var(--green); }
+  pre .c { color: var(--muted); }
+
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card {
+    background: linear-gradient(180deg, #121a23, #0e141b);
+    border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .k { color: var(--green); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+  .pipe {
+    margin: 26px 0 0; padding: 18px; border: 1px dashed var(--line); border-radius: 12px;
+    color: var(--muted); font-size: 14px; text-align: center; background: #0d1319;
+  }
+  .pipe b { color: var(--cyan); font-weight: 600; }
+
+  .note {
+    margin: 44px 0 0; padding: 16px 18px; border-radius: 10px;
+    border: 1px solid #3a2f14; background: #1a1509; color: #e8d9ae; font-size: 14px;
+  }
+  .note strong { color: var(--amber); }
+
+  footer { margin-top: 64px; padding: 26px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">python · asyncio · cli</div>
+    <h1>recon<span>x</span></h1>
+    <p class="tagline">
+      Fast, staged web reconnaissance for authorised bug-bounty and red-team work.
+      One command takes a domain or a HackerOne scope export through subdomain
+      discovery, live-host probing, JavaScript analysis, a security audit and a
+      written report.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sudosheggs/recon-x">GitHub repository</a>
+      <a class="btn" href="https://github.com/sudosheggs/recon-x#install">Install</a>
+      <a class="btn" href="https://github.com/sudosheggs/recon-x/blob/main/docs/architecture.md">Architecture</a>
+    </div>
+  </header>
+
+  <div class="term">
+    <div class="term-bar">
+      <span class="dot" style="background:#ff5f57"></span>
+      <span class="dot" style="background:#febc2e"></span>
+      <span class="dot" style="background:#28c840"></span>
+      <span style="margin-left:8px" class="mono">reconx run -t example.com</span>
+    </div>
+    <img src="demo.svg" alt="Recorded reconx run: scope, passive subdomains, DNS resolution of 22,251 names, probing, certificate SANs, URL discovery, JavaScript analysis, security audit and report generation." width="1032" height="683" loading="lazy">
+  </div>
+
+  <section>
+    <h2>Install</h2>
+    <p class="lead">Python 3.10+ and Linux. Only <code>httpx</code> and <code>cryptography</code> are required; external tools are optional.</p>
+<pre><span class="c"># isolated install</span>
+pipx install git+https://github.com/sudosheggs/recon-x.git
+
+<span class="c"># or from a clone</span>
+git clone https://github.com/sudosheggs/recon-x.git
+cd recon-x &amp;&amp; python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -e .
+
+<span class="p">$</span> reconx doctor                          <span class="c"># deps + DNS health</span>
+<span class="p">$</span> reconx run -t example.com               <span class="c"># full pipeline</span>
+<span class="p">$</span> reconx run -s scope.csv -o hunts/acme   <span class="c"># scope file drives the roots</span>
+</pre>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <p class="lead">Each stage writes its artifacts before the next one starts, so a run can be inspected mid-flight and resumed.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="k">discovery</div>
+        <h3>Passive + active subdomains</h3>
+        <p>Ten keyless sources plus bulk subfinder, then raw-UDP brute force, wildcard detection, permutations and a second pass from TLS SANs.</p>
+      </div>
+      <div class="card">
+        <div class="k">probing</div>
+        <h3>Live hosts and fingerprints</h3>
+        <p>HTTPS with HTTP fallback, redirect chains, certificate issuer/SAN/expiry, about a hundred technology fingerprints and body clustering.</p>
+      </div>
+      <div class="card">
+        <div class="k">javascript</div>
+        <h3>Endpoints and secrets</h3>
+        <p>Bundles de-duplicated by hash, with API and GraphQL routes, source maps and 25+ credential patterns including high-entropy fallback.</p>
+      </div>
+      <div class="card">
+        <div class="k">audit</div>
+        <h3>Security posture</h3>
+        <p>HSTS, CSP, clickjacking, MIME sniffing, cookie flags, version leakage, CORS reflection, confirmed exposures and an A–F grade per host.</p>
+      </div>
+      <div class="card">
+        <div class="k">scope</div>
+        <h3>Enforced targeting</h3>
+        <p>Apex, wildcard, host, IP and CIDR rules with exclusions that always win. HackerOne and Bugcrowd CSV exports are parsed directly.</p>
+      </div>
+      <div class="card">
+        <div class="k">output</div>
+        <h3>Reports, not logs</h3>
+        <p>Markdown, JSON and CSV, secrets masked, evidence kept, plus <code>watch</code> diffs for cron and <code>--resume</code> for interrupted runs.</p>
+      </div>
+    </div>
+    <div class="pipe">
+      scope → passive → brute/permute → resolve → probe → <b>cert SAN feedback</b> → URLs → JS → audit → report
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Authorised testing only.</strong> reconx sends real DNS queries and HTTP
+    requests, including brute-force lookups and exposure probes. Use it only against
+    assets you own or have explicit written permission to test, and respect each
+    program's rules on automated scanning.
+  </div>
+
+  <footer>
+    <div class="links">
+      <a href="https://github.com/sudosheggs/recon-x">Repository</a>
+      <a href="https://github.com/sudosheggs/recon-x/blob/main/README.md">README</a>
+      <a href="https://github.com/sudosheggs/recon-x/blob/main/docs/architecture.md">Architecture</a>
+      <a href="https://github.com/sudosheggs/recon-x/blob/main/SECURITY.md">Security policy</a>
+      <a href="https://github.com/sudosheggs/recon-x/issues">Issues</a>
+    </div>
+    <div>MIT licensed · built by <a href="https://github.com/sudosheggs">sudosheggs</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

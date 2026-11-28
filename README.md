@@ -11,6 +11,8 @@ a security-posture audit, and a written report.
 ![Platform](https://img.shields.io/badge/platform-linux-lightgrey)
 [![CI](https://github.com/sudosheggs/recon-x/actions/workflows/ci.yml/badge.svg)](https://github.com/sudosheggs/recon-x/actions/workflows/ci.yml)
 
+**[Demo page](https://sudosheggs.github.io/recon-x/)** — recorded run, feature tour.
+
 > **Authorised testing only.** `reconx` sends real DNS queries and HTTP
 > requests, including brute force and exposure probes. Use it only against
 > assets you own or have explicit permission to test, and respect each
@@ -19,6 +21,10 @@ a security-posture audit, and a written report.
 ---
 
 ## Demo
+
+Recorded run against `example.com` (22,251 passive names → 2 live hosts → audit → report):
+
+![reconx run against example.com](docs/demo.svg)
 
 ```console
 $ reconx run -t demo.owasp-juice.shop --mode normal
