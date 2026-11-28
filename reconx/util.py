@@ -43,7 +43,8 @@ class Log:
     def __init__(self, level: str = "info", color: bool | None = None) -> None:
         self.level = _LEVELS.get(level, 20)
         self.color = sys.stderr.isatty() if color is None else color
-        self.t0 = time.time()
+        self.t0 = time.monotonic()   # run start; never reset by stage banners
+        self.stage_t0 = self.t0
         self._last_partial = False
 
     # -- internal ---------------------------------------------------------
@@ -53,7 +54,7 @@ class Log:
     def _emit(self, level: str, msg: str, tag: str = "") -> None:
         if _LEVELS.get(level, 20) < self.level:
             return
-        el = time.time() - self.t0
+        el = time.monotonic() - self.t0
         prefix = f"{self._c('dim')}[{el:7.1f}s]{self._c('reset')} "
         color = self._c(level)
         label = f"{color}{tag or level.upper():<7}{self._c('reset')}"
@@ -89,7 +90,10 @@ class Log:
             file=sys.stderr,
             flush=True,
         )
-        self.t0 = time.time()
+        # Track the stage start separately so the elapsed prefix stays a
+        # whole-run clock; resetting t0 here made the final summary report
+        # only the last stage's duration.
+        self.stage_t0 = time.monotonic()
 
     def progress(self, label: str, done: int, total: int) -> None:
         if total <= 0:

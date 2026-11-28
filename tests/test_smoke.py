@@ -137,3 +137,16 @@ def test_link_extraction_ignores_pseudo_schemes() -> None:
     assert "https://example.com/dashboard" in links
     assert "https://example.com/api/login" in links
     assert not any(link.startswith(("javascript:", "mailto:")) for link in links)
+
+
+def test_elapsed_prefix_is_cumulative(capsys) -> None:
+    """Stage banners used to reset the clock, so the final summary reported
+    only the last stage's duration instead of the whole run."""
+    from reconx.util import Log
+
+    log = Log("info", color=False)
+    start = log.t0
+    log.stage("first")
+    assert log.t0 == start
+    log.stage("second")
+    assert log.t0 == start
