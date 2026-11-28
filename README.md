@@ -18,6 +18,11 @@ a security-posture audit, and a written report.
 > assets you own or have explicit permission to test, and respect each
 > program's rules. See [SECURITY.md](SECURITY.md).
 
+> **Official repository.** `github.com/sudosheggs/recon-x` is the only upstream
+> maintained by the author. Forks and copies published elsewhere are not
+> reviewed by me — get releases from this repository or the
+> [releases page](https://github.com/sudosheggs/recon-x/releases).
+
 ---
 
 ## Demo
