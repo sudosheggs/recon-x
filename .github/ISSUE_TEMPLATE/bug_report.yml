@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in reconx is broken or produced a wrong result
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove any real target names, hostnames,
+        cookies or tokens from the output you paste here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command used
+      description: The exact reconx invocation (targets can be redacted as example.com).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output / traceback
+      description: Run with `-v` to include debug lines. Redact secrets.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: reconx version
+      description: Output of `reconx --version`.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and whether external tools (subfinder, katana, gau...) are installed.
+      placeholder: Kali 2026.3, Python 3.13.2, subfinder/katana present
+    validations:
+      required: true

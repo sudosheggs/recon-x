@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconx"
+version = "1.0.0"
+description = "Fast, dependency-light web reconnaissance for authorised bug-bounty and red-team work"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "sudosheggs" }]
+keywords = [
+    "reconnaissance",
+    "bug-bounty",
+    "subdomain-enumeration",
+    "security",
+    "osint",
+    "pentest",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "httpx>=0.27",
+    "cryptography>=42",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+reconx = "reconx.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sudosheggs/recon-x"
+Repository = "https://github.com/sudosheggs/recon-x"
+Issues = "https://github.com/sudosheggs/recon-x/issues"
+Changelog = "https://github.com/sudosheggs/recon-x/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["reconx*"]
+
+[tool.setuptools.package-data]
+reconx = ["wordlists/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

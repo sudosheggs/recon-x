@@ -1,0 +1,5 @@
+identifier,asset_type,eligible_for_submission,max_severity,instruction
+example.com,DOMAIN,true,critical,
+*.example.com,WILDCARD,true,high,
+api.example.com,URL,true,critical,
+legacy.example.com,URL,false,,Excluded from the program

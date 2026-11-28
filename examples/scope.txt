@@ -1,0 +1,15 @@
+# Example scope file (plain text)
+#
+# Accepted rules:
+#   example.com          apex: the host and every subdomain
+#   *.example.com        wildcard: subdomains only
+#   api.example.com      single host
+#   10.0.0.0/24          CIDR range
+#   !dev.example.com     exclusion ('!' or '-' prefix), always wins
+#
+# Pass with: reconx run -s examples/scope.txt -o hunts/example
+
+example.com
+*.example.com
+!dev.example.com
+!staging.example.com

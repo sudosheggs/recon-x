@@ -1,0 +1,27 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Local recon output (never commit engagement data)
+hunts/
+recon/
+*.reconx.lock
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+credentials*
+tokens*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
